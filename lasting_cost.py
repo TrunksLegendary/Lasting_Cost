@@ -24,7 +24,7 @@ def when(text):
     return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
 
 
-# ---------- spend ----------
+# spend
 
 def price(model, usage, table):
     """Cost of one response at list price, or None if the model has no known price."""
@@ -116,7 +116,7 @@ def link(events, pulls):
     return spend, unlinked
 
 
-# ---------- did it last? ----------
+# did it last?
 
 class Repo:
     def __init__(self, path, branch):
@@ -290,7 +290,7 @@ def judge(repo, pulls, window, keep, now):
     return results
 
 
-# ---------- report ----------
+# report
 
 def summarise(pulls, spend, unlinked, verdicts):
     rows = [{"number": n, "title": pulls[n]["title"], "cost": spend[n], **verdicts[n]} for n in sorted(spend)]
